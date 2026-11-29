@@ -100,6 +100,8 @@ export function interpretReadQuery(text: string, c: RequestCommand, followDomain
   )[0].trim();
   const genericSubject = subjectTopic !== undefined &&
     /^(?:milestones?|records?)\b|^(?:成長記錄|里程碑)/u.test(subjectTopic);
+  const passiveDiaperChange = subjectTopic === "changed" &&
+    /\b(?:was|were)\b.+\blast changed\b/u.test(selectorText);
   if (
     /\blast night\b|\brecently\b|\blately\b|尋晚|昨晚/iu.test(t) ||
     /\b(?:since|before|after)\b.*\b(?:first|second|third|earlier|previous)\b|\bat\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight)\b/iu
@@ -108,7 +110,7 @@ export function interpretReadQuery(text: string, c: RequestCommand, followDomain
   const topicMatch = selectorText.match(
     /\b(?:wav(?:e[ds]?|ing)|smil(?:e[ds]?|ing)|crawl(?:ed|s|ing)?|roll(?:ed|s|ing)?)(?: (?!(?:today|yesterday|this|on|in)\b)[a-z]+)*\b|揮手|微笑|笑|爬行|爬|翻身|轉身/iu,
   );
-  const topic = subjectTopic && !genericSubject
+  const topic = subjectTopic && !genericSubject && !passiveDiaperChange
     ? normalizeTopic(subjectTopic)
     : topicMatch
     ? normalizeTopic(topicMatch[0])
@@ -130,7 +132,10 @@ export function interpretReadQuery(text: string, c: RequestCommand, followDomain
     ["sleep", (s) => isNap(s) || isWake(s) || /\b(?:sleep(?:ing)?|slept|asleep|bed)\b|瞓|睡/iu.test(s)],
     ["weight", (s) => /\b(?:weight|weigh|heavy|weighed)\b|體重|幾重/iu.test(s)],
   ];
-  const cues: [QueryDomain, boolean][] = domainCues.map(([domain, matches]) => [domain, matches(t)]);
+  const cues: [QueryDomain, boolean][] = domainCues.map(([domain, matches]) => [
+    domain,
+    matches(t) || domain === "diaper" && passiveDiaperChange,
+  ]);
   cues.push(["milestone", topic !== undefined || /\bmilestones?\b|成長記錄|里程碑/iu.test(t)]);
   // First/latest feed, diaper, sleep and weight keep their concrete domain.
   // Otherwise the parent's contiguous subject is an exact lexical memory topic.

@@ -1,5 +1,9 @@
 # Release status
 
+## v1.3.3 — latest diaper change
+
+“When was she last changed?” asks for the time of the most recent recorded diaper change, including wet, dirty and mixed diapers. With multiple baby profiles, ask using the baby’s profile name. The release uses iOS 1.0/build 20.
+
 ## v1.3.2 — corrected feeding export
 
 The public runtime and regression fixtures include the immediate-feeding timestamp fix described below. Examples use synthetic observations. The source passes backend type checks and 197 mocked tests, Python/security, isolated PostgreSQL, 61 Swift core and 73 native simulator tests, an unsigned Release build, deterministic project generation, Siri-resource checks and bundle scanning. Numerical WHO tables are validated from local downloads and excluded from publication. No new physical speech or paid-model accuracy is claimed.

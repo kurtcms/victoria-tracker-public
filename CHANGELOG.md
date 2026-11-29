@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.3] - 2026-11-29
+
+- Answer “When was she last changed?” with the most recent recorded diaper change. If there are multiple baby profiles, include the baby’s name.
+
 ## [1.3.2] - 2026-11-21
 
 - Refresh public export overlays so complete immediate feeding statements retain the timestamp fix and its regression coverage.

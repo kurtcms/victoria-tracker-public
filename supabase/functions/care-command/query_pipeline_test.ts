@@ -57,6 +57,22 @@ Deno.test("authenticated reads share interpretation calculation and formatting w
     );
   }
 });
+Deno.test("passive last-change questions select the latest diaper without writing", async () => {
+  const latest = "22222222-2222-4222-8222-222222222222";
+  const events = [
+    { id: record, event_type: "diaper", diaper_kind: "wet", occurred_at: "2026-11-13T18:00Z" },
+    { id: latest, event_type: "diaper", diaper_kind: "mixed", occurred_at: "2026-11-13T19:00Z" },
+  ];
+  const text = "When was she last changed?";
+  const answer = await run(text, {}, [], events, [babies[0]]);
+  equal(answer.body.status, "answered");
+  equal(answer.body.query_context.record_id, latest);
+  equal(answer.body.message, "12:00 PM.");
+  const ambiguous = await run(text, {}, [], events);
+  equal(ambiguous.body.status, "needs_clarification");
+  const named = await run("When was Victoria last changed?", {}, [], events);
+  equal(named.body.query_context.record_id, latest);
+});
 Deno.test("follow-up uses exact previous feeding; explicit today overrides prior record", async () => {
   const events = [{ id: record, event_type: "feeding", volume_ml: 80, occurred_at: "2026-11-13T18:00Z" }, {
     id: "22222222-2222-4222-8222-222222222222",
