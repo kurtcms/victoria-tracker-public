@@ -24,11 +24,14 @@ struct GrowthView: View {
   @State private var profile = false
   @State private var showingHeight = false
   var body: some View {
-    Group {
+    VStack(spacing: 0) {
       if let child = model.child {
-        Group {
+        growthMetricPicker($showingHeight)
+          .padding(.horizontal)
+          .padding(.vertical, 8)
+        VStack(spacing: 0) {
           if showingHeight {
-            HeightGrowthView(model: model, child: child, showingHeight: $showingHeight)
+            HeightGrowthView(model: model, child: child)
               .id("\(child.id)-\(child.profileVersion ?? 1)")
           } else {
             content(child)
@@ -75,7 +78,6 @@ struct GrowthView: View {
   }
   private func content(_ child: Child) -> some View {
     List {
-      growthMetricPicker($showingHeight)
       Section(child.name) {
         Button("Record weight", systemImage: "plus.circle") { recording = true }
         Button("Growth profile", systemImage: "person.crop.circle") { profile = true }
@@ -202,13 +204,6 @@ struct GrowthView: View {
         ).foregroundStyle(.pink).symbolSize(40)
       }
     }
-    .chartForegroundStyleScale(
-      domain: ["3rd", "15th", "50th", "85th", "97th"],
-      range: [
-        Color.gray, Color.gray.opacity(0.7), Color.pink.opacity(0.7), Color.gray.opacity(0.7),
-        Color.gray,
-      ]
-    )
     .chartXScale(domain: 0...Double(range)).chartXAxisLabel("Age (months)")
     .chartYAxisLabel("kg")
     .chartXSelection(value: $selectedMonth).frame(height: 250)
@@ -228,7 +223,6 @@ private func growthMetricPicker(_ showingHeight: Binding<Bool>) -> some View {
 private struct HeightGrowthView: View {
   let model: AppModel
   let child: Child
-  @Binding var showingHeight: Bool
   @State private var measurements: [HeightMeasurement] = []
   @State private var reference: GrowthReference?
   @State private var loaded = false
@@ -245,7 +239,6 @@ private struct HeightGrowthView: View {
 
   var body: some View {
     List {
-      growthMetricPicker($showingHeight)
       Section(child.name) {
         Button("Record length or height", systemImage: "plus.circle") { recording = true }
         Button("Growth profile", systemImage: "person.crop.circle") { profile = true }

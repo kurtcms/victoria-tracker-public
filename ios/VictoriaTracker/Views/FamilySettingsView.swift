@@ -1,13 +1,23 @@
 import SwiftUI
 
 struct TrackerTabs: View {
+  private enum Destination: Hashable {
+    case day, growth, milestones, family
+  }
+
   @Bindable var model: AppModel
+  @State private var destination: Destination = .day
+
   var body: some View {
-    TabView {
+    TabView(selection: $destination) {
       DashboardView(model: model).tabItem { Label("Day", systemImage: "sun.max") }
+        .tag(Destination.day)
       GrowthView(model: model).tabItem { Label("Growth", systemImage: "chart.xyaxis.line") }
+        .tag(Destination.growth)
       MilestonesView(model: model).tabItem { Label("Milestones", systemImage: "sparkles") }
+        .tag(Destination.milestones)
       FamilySettingsView(model: model).tabItem { Label("Family", systemImage: "person.2") }
+        .tag(Destination.family)
     }.toolbar {
       if model.children.count > 1 {
         ToolbarItem(placement: .topBarLeading) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.1] - 2026-12-07
+
+- Keep the Growth tab selected when switching between Weight and Length / height.
+- Use the same percentile line colours in both growth charts.
+
 ## [1.4.0] - 2026-12-07
 
 - Record, edit and remove dated length or height measurements in Growth, and view them against the WHO length/height-for-age curves.

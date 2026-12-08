@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.1 — Growth navigation and chart colours
+
+Switching between Weight and Length / height stays on Growth. The weight chart uses the same percentile line colours as the length/height chart. This version uses iOS 1.0/build 22.
+
 ## v1.4.0 — length and height
 
 In Growth, switch to Length / height to record measurements in centimetres with a date and measurement position. When the baby has a confirmed WHO growth profile, see the length/height-for-age curves and the corresponding percentiles. The original measurements stay visible alongside the chart. The release candidate uses iOS 1.0/build 21.
