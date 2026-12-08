@@ -46,6 +46,18 @@ final class CoreTests: XCTestCase {
     object["voice_pronoun"] = NSNull()
     XCTAssertNil(try decode().voicePronoun)
   }
+  func testWHOHeightPositionAdjustmentAtReferenceBoundary() {
+    let lying = HeightMeasurement.Position.lying
+    let standing = HeightMeasurement.Position.standing
+    XCTAssertEqual(lying.referenceValue(centimetres: 87.5, ageDays: 730), 87.5)
+    XCTAssertEqual(standing.referenceValue(centimetres: 87.5, ageDays: 730), 88.2, accuracy: 0.0001)
+    XCTAssertEqual(lying.referenceValue(centimetres: 87.5, ageDays: 731), 86.8, accuracy: 0.0001)
+    XCTAssertEqual(standing.referenceValue(centimetres: 87.5, ageDays: 731), 87.5)
+    XCTAssertTrue(HeightMeasurement.isValid(centimetres: 50.25))
+    XCTAssertFalse(HeightMeasurement.isValid(centimetres: 50.251))
+    XCTAssertFalse(HeightMeasurement.isValid(centimetres: .infinity))
+  }
+
   func testMixedCountsInBothTotalsAndWeightDoesNotChangeMilk() throws {
     let items = try [
       event("feeding", at: "2026-11-12T18:00:00Z", volume: 160),

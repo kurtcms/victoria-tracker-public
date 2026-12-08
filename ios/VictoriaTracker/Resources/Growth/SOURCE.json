@@ -14,5 +14,21 @@
     "source_sha256": "b5b4748c6bfa5230e2eddafa1767629c349178b08d457f400b59422b8bfef86c",
     "csv_sha256": "aa2dc3a776bb511bf4a92ee7b2086be99577febf4906748971f283c520aef101",
     "rows": 1857
+  },
+  {
+    "reference": "WHO Child Growth Standards (2006), expanded length/height-for-age z-score tables",
+    "sex": "female",
+    "source_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/expandable-tables/lhfa-girls-zscore-expanded-tables.xlsx",
+    "source_sha256": "6aa2876319449a6b1f4d825848128902114ff53c67b92b86a0c5140846013059",
+    "csv_sha256": "4231e51dd3b6dce2d131990ea6ef341f911f8623fed012960e1b786d681a4e7a",
+    "rows": 1857
+  },
+  {
+    "reference": "WHO Child Growth Standards (2006), expanded length/height-for-age z-score tables",
+    "sex": "male",
+    "source_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/expandable-tables/lhfa-boys-zscore-expanded-tables.xlsx",
+    "source_sha256": "c4b1c9029ab9751a5f0888e32f35c7c0287a16d361885cf911ecf23b3f7f6b4f",
+    "csv_sha256": "a0b84baded4f2b42def3d90f832a8102d13953f46ca9c6c6a3e3cedc188729b8",
+    "rows": 1857
   }
 ]

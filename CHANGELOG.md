@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.0] - 2026-12-07
+
+- Record, edit and remove dated length or height measurements in Growth, and view them against the WHO length/height-for-age curves.
+
 ## [1.3.3] - 2026-11-29
 
 - Answer “When was she last changed?” with the most recent recorded diaper change. If there are multiple baby profiles, include the baby’s name.

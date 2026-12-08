@@ -2,10 +2,11 @@
 
 ## WHO Child Growth Standards
 
-The growth calculations use the World Health Organization’s Child Growth Standards, expanded weight-for-age tables, female and male, 2006; sources verified November 14, 2026. The source URLs and expected file hashes are recorded in `ios/VictoriaTracker/Resources/Growth/SOURCE.json`.
+The growth calculations use the World Health Organization’s Child Growth Standards, expanded weight-for-age and length/height-for-age tables, female and male, 2006. The source URLs and expected file hashes are recorded in `ios/VictoriaTracker/Resources/Growth/SOURCE.json`.
 
 The numerical reference CSVs are not distributed in this source repository. Run `python3 scripts/import_who_reference.py` locally only after reviewing the applicable WHO terms. The script downloads official workbooks and extracts the age/L/M/S reference parameters. Source-code licensing does not grant rights to WHO data or imply approval of every downstream use, adaptation or commercial distribution.
 
+- [Official length/height-for-age tables](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age)
 - [Official weight-for-age tables](https://www.who.int/toolkits/child-growth-standards/standards/weight-for-age)
 - [WHO dataset terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions)
 - [WHO copyright, licensing and permissions](https://www.who.int/about/policies/publishing/copyright)

@@ -437,6 +437,29 @@ extension Backend {
         URLQueryItem(name: "order", value: "occurred_at.asc,created_at.asc,id.asc"),
       ], as: BabyEvent.self)
   }
+  func heights(child: Child) async throws -> [HeightMeasurement] {
+    try await rows(
+      table: "height_measurements",
+      query: [
+        URLQueryItem(name: "child_id", value: "eq.\(child.id)"),
+        URLQueryItem(name: "order", value: "measured_on.desc,id.asc"),
+      ], as: HeightMeasurement.self)
+  }
+
+  func saveHeight(
+    child: Child, id: UUID, date: String, centimetres: Double,
+    position: HeightMeasurement.Position, expectedRevision: Int?, void: Bool,
+    expectedUser: UUID
+  ) async throws {
+    _ = try await authorized(
+      path: "/rest/v1/rpc/save_height_measurement", method: "POST",
+      body: JSONSerialization.data(withJSONObject: [
+        "p_child_id": child.id.uuidString, "p_id": id.uuidString, "p_measured_on": date,
+        "p_centimetres": centimetres, "p_position": position.rawValue,
+        "p_expected_revision": expectedRevision.map { $0 as Any } ?? NSNull(), "p_void": void,
+      ]), expectedUser: expectedUser)
+  }
+
   func revisions(child: Child) async throws -> [RecordRevision] {
     try await rows(
       table: "care_revisions",

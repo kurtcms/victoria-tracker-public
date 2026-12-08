@@ -12,6 +12,8 @@ It uses a short Siri conversation:
 
 Siri confirms saving only after the database confirms persistence; questions return read-only answers. English, Cantonese and code-switching descriptions are implemented, with English app screens and an internet connection required. Cantonese Siri recognition depends on the phone’s Siri language; a bounded 50 mL recording passed on the tested phone. Spoken reply language was not separately confirmed. Arbitrary descriptions cannot reliably be captured inside a single App Shortcut trigger; the supported interaction is two turns. [Siri behavior and examples](docs/SIRI.md)
 
+Open **Growth → Length / height** to record a measurement with its date and position. A confirmed birth profile enables the WHO length/height-for-age chart.
+
 ## Conversational care questions
 
 Ask about recorded feeding, diapers, sleep, weight and milestones in English or Cantonese. Shared interpretation distinguishes current recorded state, historical events, counts, latest events, totals and elapsed time. Answers qualify missing or stale records, separate completed sleep from open sessions, and use natural units and contextual dates. Short follow-ups can refer to the exact prior feeding. See [query examples, taxonomy and limitations](docs/CONVERSATIONAL_QUERIES.md).

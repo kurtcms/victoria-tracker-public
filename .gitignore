@@ -27,3 +27,5 @@ __pycache__/
 # Third-party data: download locally after reviewing WHO terms.
 ios/VictoriaTracker/Resources/Growth/who-weight-female.csv
 ios/VictoriaTracker/Resources/Growth/who-weight-male.csv
+ios/VictoriaTracker/Resources/Growth/who-height-female.csv
+ios/VictoriaTracker/Resources/Growth/who-height-male.csv

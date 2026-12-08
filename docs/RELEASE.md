@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.0 — length and height
+
+In Growth, switch to Length / height to record measurements in centimetres with a date and measurement position. When the baby has a confirmed WHO growth profile, see the length/height-for-age curves and the corresponding percentiles. The original measurements stay visible alongside the chart. The release candidate uses iOS 1.0/build 21.
+
 ## v1.3.3 — latest diaper change
 
 “When was she last changed?” asks for the time of the most recent recorded diaper change, including wet, dirty and mixed diapers. With multiple baby profiles, ask using the baby’s profile name. The release uses iOS 1.0/build 20.
