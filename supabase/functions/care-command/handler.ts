@@ -1,3 +1,4 @@
+import { extractionModel } from "../_shared/extraction_model.ts";
 import { APIError, Baby, interpretationUnavailableMessage, object, parse, uuid, validateAction } from "./domain.ts";
 import { conversationPrompt, conversationSchema, interpretConversation, knownCareQuery } from "./conversation.ts";
 import { detectLanguage, localizeResponse } from "./language.ts";
@@ -195,7 +196,7 @@ export function createHandler(config: Config, deps: Dependencies = { fetch, now:
             signal: AbortSignal.timeout(20000),
             headers: { Authorization: "Bearer " + config.openAIKey, "Content-Type": "application/json" },
             body: JSON.stringify({
-              model: config.model || "gpt-4.1-mini",
+              ...extractionModel(config.model),
               store: false,
               max_output_tokens: 4500,
               input: [{ role: "system", content: conversationPrompt(babies, command) }, {

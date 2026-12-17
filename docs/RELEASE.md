@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.2 — Luna extraction
+
+Both Edge Functions default to GPT-6 Luna with low reasoning. Explicit model overrides still take precedence. The existing recording safeguards and confirmation flow remain in place. The iOS version is 1.0/build 23.
+
 ## v1.4.1 — Growth navigation and chart colours
 
 Switching between Weight and Length / height stays on Growth. The weight chart uses the same percentile line colours as the length/height chart. This version uses iOS 1.0/build 22.

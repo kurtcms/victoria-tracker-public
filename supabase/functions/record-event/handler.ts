@@ -1,3 +1,4 @@
+import { extractionModel } from "../_shared/extraction_model.ts";
 import {
   APIError,
   Command,
@@ -150,7 +151,7 @@ export function createHandler(config: Config, deps: Dependencies = { fetch, now:
             headers: { Authorization: `Bearer ${config.openAIKey}`, "Content-Type": "application/json" },
             signal: AbortSignal.timeout(15000),
             body: JSON.stringify({
-              model: config.model || "gpt-4.1-mini",
+              ...extractionModel(config.model),
               store: false,
               max_output_tokens: 700,
               input: [{

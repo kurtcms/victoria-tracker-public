@@ -51,7 +51,7 @@ This repository is a sanitized source release with independent history. Public c
 Follow [README](README.md) for iPhone/backend setup. The documented toolchain uses full Xcode 27.2, Deno 2 and PostgreSQL 15; `Package.swift` requires Swift tools 6.0. Use the installed Supabase CLI's help for hosted-command syntax. Python scripts use the standard library; iOS has no third-party package dependencies.
 
 - `ios/Config.xcconfig` and the example are safe defaults. Keep local public URL/key and signing choices in ignored `ios/Config.local.xcconfig`. Never put service-role/OpenAI keys in the app.
-- Backend secrets: `OPENAI_API_KEY`, optional `OPENAI_MODEL`, and `VT_SUPABASE_PUBLISHABLE_KEY`; Supabase supplies its URL/key environment. `gpt-4.1-mini` is the configurable extraction default.
+- Backend secrets: `OPENAI_API_KEY`, optional `OPENAI_MODEL`, and `VT_SUPABASE_PUBLISHABLE_KEY`; Supabase supplies its URL/key environment. `gpt-6-luna` with low reasoning is the configurable extraction default.
 - Both Edge Functions use `verify_jwt=true` plus explicit Auth/user validation. Never disable gateway verification or expose the `private` schema to the Data API.
 - `scripts/generate_project.py` deterministically generates the committed Xcode project and preserves existing signing, bundle-ID and version settings. New source files require regeneration; changing its default version alone does not bump an existing project.
 - `scripts/import_who_reference.py` downloads official data and regenerates CSVs/manifest; review WHO terms and outputs. Do not run it on every build. Keep downloads/build outputs outside publication artifacts.

@@ -49,10 +49,11 @@ const config = {
   supabaseURL: "https://project.supabase.co",
   supabaseKey: "public-test",
   openAIKey: "fake-key",
-  model: "gpt-4.1-mini",
+  model: "",
 };
 function setup(
   options: {
+    providerModel?: string;
     auth?: number;
     anonymous?: boolean;
     roster?: import("./domain.ts").Baby[];
@@ -88,13 +89,16 @@ function setup(
     if (url === "https://api.openai.com/v1/responses") {
       const body = JSON.parse(String(init?.body));
       equal(body.store, false);
+      equal(body.model, options.providerModel || "gpt-6-luna");
+      if (body.model === "gpt-6-luna") equal(body.reasoning?.effort, "low");
+      else assert(!("reasoning" in body));
       equal(body.text.format.strict, true);
       assert(!("tools" in body));
       equal(body.input[1].content, options.expectedText ?? command.text);
       if (options.providerFailure) throw Error("Private provider detail");
       return reply({
         status: "completed",
-        output: [{
+        output: [{ type: "reasoning", summary: [] }, {
           type: "message",
           content: options.refusal ? [{ type: "refusal" }] : [{
             type: "output_text",
@@ -131,7 +135,7 @@ function setup(
     }
     throw Error("Unexpected fake request");
   };
-  return { handler: createHandler(config, { fetch: fetcher, now: () => now }), calls, saved: () => saved };
+  return { handler: createHandler({ ...config, model: options.providerModel ?? config.model }, { fetch: fetcher, now: () => now }), calls, saved: () => saved };
 }
 const request = (body: unknown = command, token = "Bearer user-token") =>
   new Request("https://project.supabase.co/functions/v1/care-command", {
@@ -880,5 +884,14 @@ Deno.test("ambiguous pronouns and non-events never write despite a model recordi
     assert((await response.json()).status !== "recorded");
     assert(!s.saved());
     assert(!s.calls.some((url) => url.endsWith("execute_care_conversation")));
+  }
+});
+
+Deno.test("Luna low works by default and explicit model overrides preserve compatibility", async () => {
+  for (const providerModel of [undefined, "gpt-6-luna", "gpt-4.1-mini"]) {
+    const s = setup({ providerModel });
+    const response = await s.handler(request());
+    equal((await response.json()).status, "recorded");
+    assert(s.saved());
   }
 });

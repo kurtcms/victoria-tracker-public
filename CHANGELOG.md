@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.2] - 2026-12-16
+
+- Use GPT-6 Luna with low reasoning by default for natural-language care commands and pending legacy recordings.
+
 ## [1.4.1] - 2026-12-07
 
 - Keep the Growth tab selected when switching between Weight and Length / height.

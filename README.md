@@ -158,7 +158,7 @@ Prepare the ignored server-secret file in a local editor:
 cp supabase/.env.example supabase/.env.local
 ```
 
-Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` (default **`gpt-4.1-mini`**). If legacy Supabase API keys are disabled, also set `VT_SUPABASE_PUBLISHABLE_KEY` to your public publishable key. Keep keys out of command arguments, Git and screenshots. Then upload the secrets:
+Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` (default **`gpt-6-luna`** with low reasoning). An existing model override takes precedence on both endpoints. Set it to `gpt-6-luna` or remove it to use the default. Other models receive no reasoning parameter. If legacy Supabase API keys are disabled, also set `VT_SUPABASE_PUBLISHABLE_KEY` to your public publishable key. Keep keys out of command arguments, Git and screenshots. Then upload the secrets:
 
 ```sh
 supabase secrets set --env-file supabase/.env.local --remote="$VT_PROJECT_REF"

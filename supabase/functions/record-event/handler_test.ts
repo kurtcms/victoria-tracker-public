@@ -6,12 +6,13 @@ const config = {
   supabaseURL: "https://project.supabase.co",
   supabaseKey: "public-test-key",
   openAIKey: "fake-test-key",
-  model: "gpt-4.1-mini",
+  model: "",
 };
 const userID = "33333333-3333-4333-8333-333333333333";
 const response = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
 function setup(
   options: {
+    providerModel?: string;
     unauthorized?: boolean;
     authStatus?: number;
     authUser?: unknown;
@@ -58,14 +59,16 @@ function setup(
       extractionInput = body.input[0].content;
       if (options.expectedText !== undefined) equal(body.input[1].content, options.expectedText);
       equal(body.store, false);
+      equal(body.model, options.providerModel || "gpt-6-luna");
+      if (body.model === "gpt-6-luna") equal(body.reasoning?.effort, "low");
+      else assert(!("reasoning" in body));
       equal(body.text.format.strict, true);
-      equal(body.model, config.model);
       assert(!("tools" in body));
       if (options.providerFailure) return Promise.reject(new Error("Private provider diagnostic"));
       return Promise.resolve(
         response("providerResponse" in options ? options.providerResponse : {
           status: options.incomplete ? "incomplete" : "completed",
-          output: [{
+          output: [{ type: "reasoning", summary: [] }, {
             type: "message",
             content: options.refusal
               ? [{ type: "refusal" }]
@@ -95,7 +98,7 @@ function setup(
     throw new Error("Unexpected request: " + url);
   };
   return {
-    handler: createHandler(config, { fetch: fakeFetch, now: () => now }),
+    handler: createHandler({ ...config, model: options.providerModel ?? config.model }, { fetch: fakeFetch, now: () => now }),
     calls,
     saved: () => savedBody,
     prompt: () => extractionInput,
@@ -379,5 +382,14 @@ Deno.test("refusals and non-event statements return informative normal rejection
     equal(result.status, 200);
     equal(await result.json(), { status: "rejected", message: unsupportedEventMessage });
     assert(!s.calls.some((c) => c.endsWith("rpc/record_event")));
+  }
+});
+
+Deno.test("Luna low works by default and explicit model overrides preserve compatibility", async () => {
+  for (const providerModel of [undefined, "gpt-6-luna", "gpt-4.1-mini"]) {
+    const s = setup({ providerModel });
+    const response = await s.handler(request());
+    equal((await response.json()).status, "recorded");
+    assert(s.saved());
   }
 });
