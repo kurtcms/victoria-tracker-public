@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.4] - 2026-12-17
+
+- Document when to use direct APIs, how to verify measurement imports and how Growth should display height and percentile data.
+
 ## [1.4.3] - 2026-12-16
 
 - Document how to compare extraction settings using synthetic inputs and account for server validation.

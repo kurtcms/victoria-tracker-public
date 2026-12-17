@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.4 — Measurement and Growth guidance
+
+[Agent instructions](../AGENTS.md) now cover direct access, safe measurement imports, Growth tab selection and matching percentile colours. This documentation release uses iOS 1.0/build 25. App behaviour and backend logic are unchanged.
+
 ## v1.4.3 — Extraction evaluation guidance
 
 Use the [testing guide](TESTING.md#extraction-model-comparisons) to compare model responses with validated outcomes. This documentation release uses iOS 1.0/build 24. Extraction settings and app behaviour are unchanged.
