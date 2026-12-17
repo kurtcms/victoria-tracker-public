@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.3 — Extraction evaluation guidance
+
+Use the [testing guide](TESTING.md#extraction-model-comparisons) to compare model responses with validated outcomes. This documentation release uses iOS 1.0/build 24. Extraction settings and app behaviour are unchanged.
+
 ## v1.4.2 — Luna extraction
 
 Both Edge Functions default to GPT-6 Luna with low reasoning. Explicit model overrides still take precedence. The existing recording safeguards and confirmation flow remain in place. The iOS version is 1.0/build 23.

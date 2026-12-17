@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.3] - 2026-12-16
+
+- Document how to compare extraction settings using synthetic inputs and account for server validation.
+
 ## [1.4.2] - 2026-12-16
 
 - Use GPT-6 Luna with low reasoning by default for natural-language care commands and pending legacy recordings.

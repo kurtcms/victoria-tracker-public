@@ -6,6 +6,12 @@ Run from the repository root. Export `DEVELOPER_DIR=/Applications/Xcode.app/Cont
 
 Handler tests cover 152 combinations of diaper/feeding wording, explicit quantities/units, punctuation and now/relative extraction. Additional cases preserve calendar/clock constraints, reject unsafe/ambiguous input, validate atomic named batches and retain a sleep interval’s elapsed start when its end is “just now.” External model/database responses are mocked; these tests do not establish live model extraction or physical speech recognition.
 
+## Extraction model comparisons
+
+Both endpoints use [shared model selection](../supabase/functions/_shared/extraction_model.ts). Check whether `OPENAI_MODEL` overrides the default. Only `gpt-6-luna` receives explicit low reasoning.
+
+For an authorized paid comparison, cap spending and send only synthetic cases to the provider in isolation. Score raw responses, validated calls and final outcomes separately. Some questions bypass extraction. Check ambiguous amounts, conflicting baby names and unintended changes before comparing latency or cost. Report timeouts and cache assumptions. Test the legacy endpoint separately because its schema and output limit differ.
+
 ## Backend and security
 
 ```sh
