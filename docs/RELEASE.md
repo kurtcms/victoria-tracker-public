@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.5 — Direct access and Keychain guidance
+
+[Agent instructions](../AGENTS.md) explain how to check available Supabase access and reuse a credential in memory for one task. This documentation release uses iOS 1.0/build 26. App behaviour and backend logic are unchanged.
+
 ## v1.4.4 — Measurement and Growth guidance
 
 [Agent instructions](../AGENTS.md) now cover direct access, safe measurement imports, Growth tab selection and matching percentile colours. This documentation release uses iOS 1.0/build 25. App behaviour and backend logic are unchanged.
