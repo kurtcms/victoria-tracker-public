@@ -1,5 +1,9 @@
 # Release status
 
+## v1.4.6 — Stale revision handling
+
+Stale edits and profile updates return a validation error so the caller can refresh before trying again. Apply the [revision migration](../supabase/migrations/202612260001_nonretryable_revision_conflicts.sql) after earlier migrations. This release uses iOS 1.0/build 27.
+
 ## v1.4.5 — Direct access and Keychain guidance
 
 [Agent instructions](../AGENTS.md) explain how to check available Supabase access and reuse a credential in memory for one task. This documentation release uses iOS 1.0/build 26. App behaviour and backend logic are unchanged.

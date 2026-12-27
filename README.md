@@ -98,7 +98,7 @@ supabase functions deploy record-event --remote="$VT_PROJECT_REF" --use-api
 
 Replace `YOUR_PROJECT_REF` with the project reference from its dashboard. Interactive hosted commands ask for confirmation. All post-migration checks must pass. **Never run `supabase/tests/*.sql` on a hosted project.** Those are destructive fixtures for disposable local databases.
 
-The source has seven migration files in filename order: the original three, `202611140001_voice_care.sql`, `202611150001_care_queries.sql`, `202611160001_read_snapshot.sql`, then `202611190001_voice_pronouns.sql`. Apply all seven to a fresh project before deploying the functions, then treat them as immutable. Preserve them unchanged after application; future schema changes need a new migration. `care-command` handles current app actions. `record-event` is retained for older pending entries and shared validation code. Both have **`verify_jwt=true`** and independently authenticate the signed-in user; do not deploy with verification disabled.
+Apply all files in [supabase/migrations](supabase/migrations/) in filename order before deploying the functions. On existing projects apply only pending migrations. Keep applied files immutable. Include the height measurement and non-retryable revision conflict migrations. `care-command` handles current app actions. `record-event` is retained for older pending entries and shared validation code. Both have **`verify_jwt=true`** and independently authenticate the signed-in user; do not deploy with verification disabled.
 
 There is deliberately no OpenAI key yet. Account/family setup and manual recording work without OpenAI; natural-language recording will work after step 5.
 

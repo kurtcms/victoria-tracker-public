@@ -67,6 +67,10 @@ Follow [README](README.md) for iPhone/backend setup. The documented toolchain us
 
 ## Local validation
 
+For RPC validation and business conflicts, never raise SQLSTATE `40001` (serialization failure) or `40P01` (deadlock). Automatic retries cannot resolve stale input. Use the existing `22023` validation path for stale revisions. In isolated SQL tests, assert the exact SQLSTATE and verify the rejected write leaves the record and revision unchanged.
+
+For high Supabase CPU, compare CPU and rollback rates over the same interval. Check active RPCs, lock waits and repeated SQLSTATEs before recommending more compute. Count sessions separately from requests or affected records. After remediation, verify recovery with fresh CPU, rollback and query samples.
+
 Run from the repository root. These commands have passed during release verification; current results belong in [testing](docs/TESTING.md) and [release status](docs/RELEASE.md). Local checks do not contact production or OpenAI. Docker must be running for the disposable PostgreSQL suite; its initial image pull may require network access. Never run `supabase/tests/*.sql` against a hosted project.
 
 ```sh

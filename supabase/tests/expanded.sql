@@ -24,7 +24,7 @@ select pg_temp.assert_true((select count(*) from public.children)=2,'two shared 
 select public.save_child((select value::uuid from care_context where key='second'),'Ollie',current_date-120,'male',true,false,1,false);
 select pg_temp.assert_true((select name='Ollie' and profile_version=2 from public.children where id=(select value::uuid from care_context where key='second')),'rename preserves child ID and increments version');
 select pg_temp.expect_error($q$select public.save_child(null,' victoria ',null,null,false,null)$q$,'22023');
-select pg_temp.expect_error($q$select public.save_child((select value::uuid from care_context where key='second'),'Changed',null,null,false,null,1,false)$q$,'40001');
+select pg_temp.expect_error($q$select public.save_child((select value::uuid from care_context where key='second'),'Changed',null,null,false,null,1,false)$q$,'22023');
 select pg_temp.care('record',jsonb_build_object('event_type','feeding','occurred_at',now()-interval '1 minute','volume_ml',200,'diaper_kind',null,'weight_kg',null),'dddddddd-dddd-4ddd-8ddd-dddddddddddd');
 insert into care_context values('feeding',(select id::text from public.events limit 1));
 insert into care_context values('cancel',(pg_temp.care('propose_feeding','{"correction_kind":"leftover","amount_ml":20}')->>'proposal_id'));
@@ -36,6 +36,11 @@ insert into care_context values('proposal',(pg_temp.care('propose_feeding','{"co
 select pg_temp.care('confirm',jsonb_build_object('proposal_id',(select value from care_context where key='proposal')));
 select pg_temp.care('confirm',jsonb_build_object('proposal_id',(select value from care_context where key='proposal')));
 select pg_temp.assert_true((select volume_ml=180 and revision=2 and feeding_basis_ml=200 from public.events),'confirmed leftover sets intake once and retains original bottle basis');
+-- A stale edit must stop at the API boundary without a serialization retry.
+select pg_temp.expect_error($q$select pg_temp.care('propose_edit',jsonb_build_object(
+  'target_type','event','target_id',(select value from care_context where key='feeding'),
+  'expected_revision',1,'void',true))$q$,'22023');
+select pg_temp.assert_true((select revision=2 and voided_at is null from public.events),'stale edit preserves the current revision');
 select pg_temp.assert_true(pg_temp.care('propose_feeding','{"correction_kind":"leftover","amount_ml":20}')->>'status'='rejected','repeating leftover does not subtract twice');
 select pg_temp.assert_true((select count(*) from public.care_revisions where target_type='feeding')=1,'confirmation replay creates no extra revision');
 select pg_temp.assert_true(pg_temp.care('propose_feeding','{"correction_kind":"leftover","amount_ml":200}')->>'status'='needs_clarification','whole-bottle leftover asks for an explicit consumed total instead of a zero proposal');

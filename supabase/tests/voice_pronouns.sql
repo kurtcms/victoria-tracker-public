@@ -18,7 +18,7 @@ select pg_temp.assert_true((select voice_pronoun is null from public.children),'
 select public.save_child_with_pronoun((select id from profile_context),'Baby',null,'male',true,null,1,false,'she');
 select pg_temp.assert_true((select voice_pronoun='she' and growth_reference_sex='male' and profile_version=2 from public.children),'pronoun independent of WHO chart and saved in one revision');
 select pg_temp.assert_true((select before_value->>'voice_pronoun' is null and after_value->>'voice_pronoun'='she' from public.care_revisions where target_type='profile'),'profile revision includes pronoun change');
-select pg_temp.expect_error($q$select public.save_child_with_pronoun((select id from profile_context),'Baby',null,null,false,null,1,false,'he')$q$,'40001');
+select pg_temp.expect_error($q$select public.save_child_with_pronoun((select id from profile_context),'Baby',null,null,false,null,1,false,'he')$q$,'22023');
 select pg_temp.expect_error($q$select public.save_child_with_pronoun(null,'Other',null,null,false,null,null,false,'unknown')$q$,'22023');
 select public.save_child((select id from profile_context),'Baby',null,'male',true,null,2,false);
 select pg_temp.assert_true((select voice_pronoun='she' and profile_version=3 from public.children),'legacy save preserves pronoun');

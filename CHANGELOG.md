@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.6] - 2026-12-26
+
+- Reject stale care and profile revisions without repeated database retries. Preserve the current record and ask the user to refresh.
+
 ## [1.4.5] - 2026-12-22
 
 - Check direct access before opening a device session and reuse one short-lived process to reduce repeated Keychain prompts.
